@@ -1,0 +1,109 @@
+extraction:
+  preferred: pdfplumber
+  fallback: pymupdf
+
+forms:
+  Invoice Form:
+    fields:
+      - invoice_no
+      - invoice_date
+      - party_name
+      - amount
+    required:
+      - invoice_no
+      - invoice_date
+      - party_name
+      - amount
+  Tax Form:
+    fields:
+      - gstin
+      - invoice_no
+      - invoice_date
+      - party_name
+      - amount
+    required:
+      - gstin
+      - invoice_no
+      - amount
+  Transport Form:
+    fields:
+      - vehicle_no
+      - origin
+      - destination
+      - party_name
+    required:
+      - vehicle_no
+  ERP Form:
+    fields:
+      - invoice_no
+      - invoice_date
+      - gstin
+      - vehicle_no
+      - party_name
+      - origin
+      - destination
+      - amount
+    required:
+      - invoice_no
+      - gstin
+      - party_name
+      - amount
+
+form_filling:
+  enabled: false
+  templates_dir: templates
+  output_dir: output/filled_forms
+  mappings:
+    Invoice Form:
+      template: invoice_template.pdf
+      fields:
+        invoice_no: InvoiceNo
+        invoice_date: Date
+        party_name: PartyName
+        amount: Amount
+    Tax Form:
+      template: tax_template.pdf
+      fields:
+        gstin: GSTIN
+        invoice_no: InvoiceNo
+        invoice_date: Date
+        amount: TotalAmount
+    Transport Form:
+      template: transport_template.pdf
+      fields:
+        vehicle_no: VehicleNo
+        origin: Origin
+        destination: Destination
+        party_name: PartyName
+    ERP Form:
+      template: erp_template.pdf
+      fields:
+        invoice_no: InvoiceNo
+        invoice_date: Date
+        gstin: GSTIN
+        vehicle_no: VehicleNo
+        party_name: PartyName
+        origin: Origin
+        destination: Destination
+        amount: Amount
+
+validation:
+  strict_gstin: true
+  strict_vehicle: true
+
+export:
+  default_formats:
+    - csv
+    - json
+  output_dir: output
+
+database:
+  path: data/invoices.db
+
+logging:
+  level: INFO
+  file: logs/pdf_extracter.log
+
+webhooks:
+  urls: []
+  env_url: ""
